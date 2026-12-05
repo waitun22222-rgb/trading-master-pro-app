@@ -44,6 +44,7 @@
 </head>
 <body>
   <iframe
+    id="app-frame"
     title="Trading Master Pro"
     src="https://7uldg8lshuzz6fdnkre6su.streamlit.app/?embed=true"
     allow="clipboard-read; clipboard-write; fullscreen"
@@ -58,8 +59,15 @@
         navigator.serviceWorker.register('sw.js').catch(() => {});
       });
     }
+    let appLoaded = false;
+    document.getElementById('app-frame').addEventListener('load', () => {
+      appLoaded = true;
+      document.getElementById('fallback').style.display = 'none';
+    });
     window.setTimeout(() => {
-      document.getElementById('fallback').style.display = 'block';
+      if (!appLoaded) {
+        document.getElementById('fallback').style.display = 'block';
+      }
     }, 20000);
   </script>
 </body>
