@@ -1,4 +1,4 @@
-const CACHE = 'trading-master-pro-shell-v2';
+const CACHE = 'trading-master-pro-shell-v3';
 const SHELL = [
   './',
   './index.html',

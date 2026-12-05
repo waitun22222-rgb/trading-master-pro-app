@@ -28,18 +28,6 @@
       border: 0;
       background: #07111f;
     }
-    #fallback {
-      position: fixed;
-      inset: auto 16px 16px 16px;
-      display: none;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(7, 17, 31, .94);
-      color: #fff;
-      text-align: center;
-      box-shadow: 0 8px 30px rgba(0,0,0,.35);
-    }
-    #fallback a { color: #00d1a0; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -49,26 +37,12 @@
     src="https://7uldg8lshuzz6fdnkre6su.streamlit.app/?embed=true"
     allow="clipboard-read; clipboard-write; fullscreen"
     allowfullscreen></iframe>
-  <div id="fallback">
-    App မပွင့်ရင်
-    <a href="https://7uldg8lshuzz6fdnkre6su.streamlit.app/">ဒီနေရာက တိုက်ရိုက်ဖွင့်ပါ</a>
-  </div>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(() => {});
       });
     }
-    let appLoaded = false;
-    document.getElementById('app-frame').addEventListener('load', () => {
-      appLoaded = true;
-      document.getElementById('fallback').style.display = 'none';
-    });
-    window.setTimeout(() => {
-      if (!appLoaded) {
-        document.getElementById('fallback').style.display = 'block';
-      }
-    }, 20000);
   </script>
 </body>
 </html>
